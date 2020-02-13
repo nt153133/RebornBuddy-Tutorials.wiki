@@ -23,7 +23,7 @@ public int TrustId
 
 # How Agents are tracked
 
-In rebornbuddy no matter if the agent has it’s own AgentInterface class or not, they are defined by a sequential numeric ID. The problem with soley using the ID number is that they can change per patch or inbetween version especially since China’s clients aren’t ever on the same client version as NA players. This is why you actually want the Agent’s Vtable offset’s memory pattern to be able to look up the agent by Vtable and not soley by ID. Armed with the vtable address you can also register a new Agent with RB after aquiring the ID. 
+In rebornbuddy no matter if the agent has it’s own AgentInterface class or not, they are defined by a sequential numeric ID. The problem with solely using the ID number is that they can change per patch or in between version especially since China’s clients aren’t ever on the same client version as NA players. This is why you actually want the Agent’s Vtable offset’s memory pattern to be able to look up the agent by Vtable and not solely by ID. Armed with the vtable address you can also register a new Agent with RB after acquiring the ID. 
 
 
 # Finding out what agent is responsible for a window/type
