@@ -29,7 +29,7 @@ Notice the list of registers on the right side, while CE still has the game paus
 It's important to note that these parameters are always in pairs, there will **ALWAYS** be an even amount of them. In this case it's 1 pair...2 numbers, 0x03 and 0x0E. Most of the time it'll be the pairs listed then all zeros, some times there's info directly after but you're looking for one or more pairs of numbers in the first 4 bytes of each line of the stack. If the whole line contains bytes then you've gone too far like the last line in the green box. 80% of the time the first number of the pair will be 0-3 so it's fairly easy to tell. 
 Another example from the trust window would be this one from clicking Alisaie (the 2nd npc)
 ![ScreenShot1](https://github.com/nt153133/RebornBuddy-Tutorials/blob/master/Images/screen4.png)
-In this case there are 2 pairs (3,0xC,4,1) and as is the case with a lot of UI elements which repeat one of the parameters is basically and index. Here it's the 4th value. If you check the parameters when clicking on the first npc you'll see it's (3,0xC,4,0), 3rd is (3,0xC,4,2) etc. So using that fact you could create a function which clicks set npcs
+In this case there are 2 pairs (3,0xC,4,1) and as is the case with a lot of UI elements which repeat one of the parameters is basically an index. Here it's the 4th value. If you check the parameters when clicking on the first npc you'll see it's (3,0xC,4,0), 3rd is (3,0xC,4,2) etc. So using that fact you could create a function which clicks set npcs
 ```cs
 public void PressNpcSelection(int npc)
 {
