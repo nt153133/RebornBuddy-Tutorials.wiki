@@ -5,7 +5,9 @@ The base structure/class of most objects in reborn is RemoteObject, basically it
 
 
 # RemoteWindows
-First I’ll focus on RemoteWindows. They are the ones most needed to be reversed. One of the main reasons to reverse part of a remote window is to be able to use SendAction to press a certain button or simulate clicking on a part of the window. While you can just randomly try parameters to use sendaction on there is an easier way using Cheat Engine. First you’ll need the current offset of the SendAction function for the current client version, these offsets only change when client updates are released. For simplicity's sake you can run this command in reborn console to get the an offset in the SendAction function I use to set a breakpoint. _This is not the SendAction offset RB uses, it calls a function that calls this function which this memory offset is for a line after it handles the stack_
+First I’ll focus on RemoteWindows. They are the ones most often needing to be reversed. One of the main reasons to reverse part of a remote window is to be able to use SendAction to press a certain button or simulate clicking on a part of the window. While you can just randomly try parameters to use sendaction on there is an easier way using Cheat Engine. 
+
+First you’ll need the current offset of the SendAction function for the current client version, these offsets only change when client updates are released. For simplicity's sake you can run this command in reborn console to get the an offset in the SendAction function that I use to set a breakpoint. _This is not the SendAction offset RB uses, it calls a function that calls this function of which this memory offset is at a line after it handles the stack_
 ```cs
 ClearLog();
 var patternFinder = new GreyMagic.PatternFinder(Core.Memory);
