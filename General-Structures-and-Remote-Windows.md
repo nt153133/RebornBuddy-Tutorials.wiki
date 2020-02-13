@@ -21,7 +21,7 @@ That will give you a result such as `ffxiv_dx11.exe+4F177D`.
 Now load up CheatEngine, Attach it to ffxiv_dx11.exe and add a new address manually and for the address paste in the result from the above command so for this version it's `ffxiv_dx11.exe+4F177D`
 ![ScreenShot1](https://github.com/nt153133/RebornBuddy-Tutorials/blob/master/Images/screen1.png)
 
-Then right click that address and hit disassemble this memory region. This is the line you'll want to set a breakpoint on. 
+Then right click that address and hit disassemble this memory region. This is the line you'll want to set a breakpoint on. Don't set the breakpoint yet. 
 ![ScreenShot1](https://github.com/nt153133/RebornBuddy-Tutorials/blob/master/Images/screen2.png)
 Now a lot of things trigger this function including some mouse over and almost every mouse click so at this point it's important to have the window open that you want to get the info on. Once the window is open in the client right click that line in CE and `Set Breakpoint (F5)`. Then click the button you want in the client. For this example i'm going to use the trust window and click the Register for Duty button. The game will freeze and cheat engine will move to the break screen. 
 Notice the list of registers on the right side, while CE still has the game paused right click `RDI` and click **Show in hexview** which will change the bottom left panel. This is basically the stack version of the array of parameters that were passed in along with the window information. At this point your best bet is to hit Print Screen on your keyboard and paste the screenshot into paint because if you leave FFxiv paused too long you'll be kicked from the server. So screenshot it, untoggle the breakpoint and click run. 
