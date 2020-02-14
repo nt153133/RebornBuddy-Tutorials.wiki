@@ -21,9 +21,34 @@ public int TrustId
 }
 ```
 
-# How Agents are tracked
-
+## How Agents are tracked
 In rebornbuddy no matter if the agent has it’s own AgentInterface class or not, they are defined by a sequential numeric ID. The problem with solely using the ID number is that they can change per patch or in between version especially since China’s clients aren’t ever on the same client version as NA players. This is why you actually want the Agent’s Vtable offset’s memory pattern to be able to look up the agent by Vtable and not solely by ID. Armed with the vtable address you can also register a new Agent with RB after acquiring the ID. 
 
 
-# Finding out what agent is responsible for a window/type
+## Finding out what agent is responsible for a window/type
+With the window name and it open you can run this console command. 
+```cs
+var windowName = "Dawn";
+AtkAddonControl windowByName = RaptureAtkUnitManager.GetWindowByName(windowName);
+if(windowByName != null)
+{
+	var test = windowByName.TryFindAgentInterface();
+	if(test != null)
+	{
+		Log("Agent ID is: " + test.Id);
+		Log(string.Format("Agent Pointer: {0:X}  Vtable: {1:X} VtableOffset 0x{2:X}", test.Pointer.ToInt64(), test.VTable.ToInt64(), Core.Memory.GetRelative(test.VTable).ToInt64()));
+	}
+	Log(string.Format("Window Pointer: {0:X}", windowByName.Pointer.ToInt64()));
+}
+```
+Which for the trust ("Dawn") window will give this result on the current version
+```
+Agent ID is: 314
+Agent Pointer: 1DCA9887C20  Vtable: 7FF6A8149490 VtableOffset 0x1649490
+Window Pointer: 1DD24242FD0
+```
+Now would be a good time to point out the difference in the pointers. You'll notice Vtable starts with a 7, this is a static address. More importantly it's based off an offset of the ImageBase of the client's Exe. While the offset is static the imagebase of where the client is loaded into memory can change each time you start it which is why you use the offset and not `7FF6A8149490`. You can see the current imagebase with
+```cs
+Log(Core.Memory.ImageBase);
+```
+
