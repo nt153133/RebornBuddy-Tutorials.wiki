@@ -47,8 +47,9 @@ Agent ID is: 314
 Agent Pointer: 1DCA9887C20  Vtable: 7FF6A8149490 VtableOffset 0x1649490
 Window Pointer: 1DD24242FD0
 ```
+### Sidenote: Offsets
 Now would be a good time to point out the difference in the pointers. You'll notice Vtable starts with a 7, this is a static address. More importantly it's based off an offset of the ImageBase of the client's Exe. While the offset is static the imagebase of where the client is loaded into memory can change each time you start it which is why you use the offset and not `7FF6A8149490`. You can see the current imagebase with
 ```cs
 Log(Core.Memory.ImageBase);
 ```
-
+You can either subtract the imagebase from the address or use `Core.Memory.GetRelative( )`
